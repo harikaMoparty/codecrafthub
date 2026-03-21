@@ -7,9 +7,14 @@ import json
 import os
 from datetime import datetime
 from flask import Flask, request, jsonify
+from flask_cors import CORS
 
 # Initialize the Flask application
 app = Flask(__name__)
+
+# Enable CORS so the dashboard HTML file can call this API from any origin
+# (needed when opening dashboard.html directly in a browser)
+CORS(app)
 
 # Path to our JSON data file (in the same folder as this script)
 DATA_FILE = os.path.join(os.path.dirname(__file__), "courses.json")
